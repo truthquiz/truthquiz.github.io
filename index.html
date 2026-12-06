@@ -57,6 +57,8 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .nerr{color:var(--flag);font-size:14px;margin:-4px 0 12px}.name.err{border-color:var(--flag)}
 .price{text-align:center;font-size:13.5px;color:var(--mute);margin:12px 0 0}
 .price{font-size:12.5px;opacity:.8}
+.more{background:none;border:0;padding:0;margin-left:6px;color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#moreTxt{max-width:340px;margin:8px auto 0;line-height:1.45}
 .meta{display:flex;justify-content:center;gap:18px;font-size:13px;color:var(--mute);margin-top:18px;flex-wrap:wrap}
 </style>
 <section id="start" class="hero">
@@ -75,7 +77,8 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
   <input class="name" id="fname" maxlength="16" placeholder="Their first name" required aria-describedby="nerr" autocomplete="off">
   <p class="nerr hide" id="nerr">Type your friend's first name to start.</p>
   <button class="btn" id="go">Find out if they're fake</button>
-  <p class="price">Free test · full result $1.99</p>
+  <p class="price">100% free test <button type="button" class="more" id="moreBtn">How it works</button></p>
+  <p class="price hide" id="moreTxt">The test is 100% free. If you want your full result (every red flag explained + what to do next), you can unlock it for a one-time $1.99. No subscription.</p>
   <div class="meta"><span>12 questions</span><span>·</span><span>60 seconds</span><span>·</span><span>Answers stay on your phone</span></div>
 </section>
 
@@ -203,6 +206,7 @@ function renderQ(){
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;ans[i]=+b.dataset.k;b.classList.add('sel');setTimeout(()=>{i++;i<Q.length?renderQ():analyse()},220)});
 $('back').addEventListener('click',()=>{if(i>0){i--;renderQ()}});
 $('go').addEventListener('click',()=>{name=$('fname').value.trim().slice(0,24);if(name.length<2){$('nerr').classList.remove('hide');$('fname').classList.add('err');$('fname').focus();return}ans=[];i=0;show('quiz');renderQ()});
+$('moreBtn').addEventListener('click',()=>{const t=$('moreTxt');t.classList.toggle('hide');$('moreBtn').textContent=t.classList.contains('hide')?'How it works':'Hide'});
 $('fname').addEventListener('input',()=>{$('nerr').classList.add('hide');$('fname').classList.remove('err')});
 
 function calc(a){const raw=a.reduce((s,v)=>s+v,0);return Math.round(raw/(Q.length*3)*100)}

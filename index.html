@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the truth. — Is your friend fake?</title>
+<link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="logo.png"><meta name="description" content="Free test: is your friend real or fake? 12 questions, instant result."><meta property="og:title" content="Is your friend fake? 😈"><meta property="og:description" content="Free 12-question test. Find out what they really think of you."><meta property="og:image" content="logo.png"><meta name="theme-color" content="#0c0c0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: black-and-white, quiet luxury — clear, big type, nothing loud.
+   IDEA: a premium dark card you hold up to your friendship.
+   PICTURE: one big white result number on a graphite card; the quiz itself is the working picture.
+   COLOUR and TYPE: near-black #0c0c0d ground, graphite #1c1c1e cards, white ink, grey #8e8e93; no colour at all; Inter 700 headlines.
+   LAYOUT: one centred column, max 560px, big rounded cards, generous air; same on phone. */
+:root{color-scheme:dark;--bg:#0c0c0d;--ink:#f5f5f7;--mute:#8e8e93;--glass:#1c1c1e;--edge:rgba(255,255,255,.09);--blue:#f5f5f7;--blue2:#f5f5f7;--flag:#ff3b30;--ok:#f5f5f7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:28px 18px 60px;position:relative;z-index:1}
+.glass{background:linear-gradient(180deg,#202022,#18181a);border:1px solid var(--edge);border-radius:30px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;border:0;border-radius:18px;background:#f5f5f7;color:#0c0c0d;font:600 17px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,opacity .15s}
+.btn:active{transform:scale(.98)}.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.outline{background:transparent!important;color:#f5f5f7!important;border:1.5px solid rgba(255,255,255,.35)!important;margin-top:14px}
+.ghost{background:transparent!important;color:var(--mute)!important;min-height:44px;font-weight:500;font-size:15px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.aura{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(70px);opacity:.75}
+.aura i{position:absolute;border-radius:50%;animation:drift 18s ease-in-out infinite alternate}
+.aura i:nth-child(1){width:46vmax;height:46vmax;left:-6%;top:-8%;background:light-dark(#bfe1f2,#12354a)}
+.aura i:nth-child(2){width:40vmax;height:40vmax;right:-8%;top:18%;background:light-dark(#d7ecdf,#0f3a30);animation-delay:-6s}
+.aura i:nth-child(3){width:34vmax;height:34vmax;left:20%;bottom:-12%;background:light-dark(#f6e3da,#3a2420);animation-delay:-11s}
+@keyframes drift{to{transform:translate(6%,8%) scale(1.08)}}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.02em}.logo{font-size:21px;letter-spacing:-.03em}
+.lock{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
+</style>
+<div class="wrap">
+<header><div class="logo">the truth<b>.</b></div><div class="lock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Private · no sign-up</div></header>
+
+<style>
+.hero{text-align:center}.hero h1{font-size:clamp(38px,9.5vw,54px);font-weight:700;line-height:1.02;letter-spacing:-.045em;margin:18px 0 14px;text-wrap:balance}
+.hero p.lead{font-size:18px;color:var(--mute);margin:0 auto 28px;max-width:420px}
+.normal{padding:24px 24px 10px;margin-bottom:18px;text-align:left}
+.normal h2{font-size:19px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px}
+.normal .sub{font-size:14px;color:var(--mute);margin:0 0 12px}
+.normal ul{list-style:none;margin:0;padding:0}
+.normal li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--edge);font-size:15px}
+.tick{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#2c2c2e;color:#f5f5f7;font-size:13px}
+.q{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--flag);color:#fff;font-weight:700;font-size:13px}
+.name{display:block;width:100%;min-height:56px;border-radius:18px;border:1px solid var(--edge);background:#1c1c1e;text-align:center;color:var(--ink);font:16px Inter,sans-serif;padding:0 16px;margin:0 0 12px}
+.fake{color:var(--flag)}
+.nerr{color:var(--flag);font-size:14px;margin:-4px 0 12px}.name.err{border-color:var(--flag)}
+.price{text-align:center;font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.price{font-size:12.5px;opacity:.8}
+.meta{display:flex;justify-content:center;gap:18px;font-size:13px;color:var(--mute);margin-top:18px;flex-wrap:wrap}
+</style>
+<section id="start" class="hero">
+  <h1>Your friend might be <span class="fake">fake</span> 😈</h1>
+  <p class="lead">They roast you "as a joke". They go quiet when you win. Find out what they really think of you.</p>
+  <div class="glass normal">
+    <h2>Sounds familiar?</h2>
+    <p class="sub">Some of these are just jokes. Some mean they're fake.</p>
+    <ul>
+      <li><span class="q">!</span><span>They roast you <b>"as a joke"</b> — especially when others are watching</span></li>
+      <li><span class="q">!</span><span>They leave you on read… but post on their story</span></li>
+      <li><span class="q">!</span><span>They never tell you the important stuff… <b>until you ask</b></span></li>
+      <li><span class="tick">?</span><span><b>The test tells you which one it is</b> — joke or fake. Most people find out too late.</span></li>
+    </ul>
+  </div>
+  <input class="name" id="fname" maxlength="16" placeholder="Their first name" required aria-describedby="nerr" autocomplete="off">
+  <p class="nerr hide" id="nerr">Type your friend's first name to start.</p>
+  <button class="btn" id="go">Find out if they're fake</button>
+  <p class="price">Free test · full result $1.99</p>
+  <div class="meta"><span>12 questions</span><span>·</span><span>60 seconds</span><span>·</span><span>Answers stay on your phone</span></div>
+</section>
+
+<style>
+.bar{height:6px;border-radius:9px;background:var(--glass);border:1px solid var(--edge);overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:9px;transition:width .35s}
+.qcard{padding:28px 22px 22px}
+.qn{font-size:12px;color:var(--mute);margin:0 0 10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.qt{font-size:clamp(24px,6vw,30px);line-height:1.15;letter-spacing:-.03em;margin:0 0 24px;font-weight:700;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{min-height:58px;border-radius:18px;border:1px solid var(--edge);background:#2c2c2e;color:var(--ink);font:500 16px Inter,sans-serif;text-align:left;padding:0 18px;cursor:pointer;transition:background .15s,transform .1s}
+.opt:hover{background:#3a3a3c}.opt:active{transform:scale(.99)}
+.opt.sel{background:#f5f5f7;color:#0c0c0d}
+</style>
+<section id="quiz" class="hide" aria-live="polite">
+  <div class="bar"><i id="prog"></i></div>
+  <div class="glass qcard">
+    <p class="qn" id="qn"></p>
+    <h2 class="qt" id="qt"></h2>
+    <div class="opts" id="opts"></div>
+  </div>
+  <button class="btn ghost" id="back">← Back</button>
+</section>
+
+<style>
+.ana{text-align:center;padding:60px 20px}
+.ring{width:84px;height:84px;margin:0 auto 22px;border-radius:50%;border:4px solid var(--edge);border-top-color:var(--blue);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ana p{color:var(--mute);margin:6px 0}
+</style>
+<section id="ana" class="hide ana"><div class="ring"></div><h2 style="margin:0 0 6px;letter-spacing:-.02em">Reading the signs…</h2><p id="anaTxt">Comparing your answers</p></section>
+
+<style>
+.res{padding:26px 22px}
+.dial{position:relative;width:min(240px,70vw);aspect-ratio:1;margin:4px auto 12px}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial.charging #arc{animation:charge 2.6s ease-in-out infinite}
+@keyframes charge{0%{stroke-dashoffset:327}50%{stroke-dashoffset:0}100%{stroke-dashoffset:327}}
+.dial .v{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dial .v b{font-size:68px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.dial .v span{font-size:13px;color:var(--mute)}
+.res h2{text-align:center;font-size:30px;font-weight:700;letter-spacing:-.035em;margin:6px 0 4px}
+.res .sum{text-align:center;color:var(--mute);margin:0 0 18px}
+.blur{filter:blur(7px);user-select:none;pointer-events:none}
+.flags{list-style:none;padding:0;margin:0 0 18px}
+.flags li{padding:14px 0;border-top:1px solid var(--edge)}
+.flags li b{display:flex;gap:8px;align-items:center;font-size:15.5px}
+.flags li b::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--flag)}
+.flags li p{margin:4px 0 0 17px;font-size:14.5px;color:var(--mute)}
+.paywall{position:relative}
+.paybox{text-align:center;padding:24px;margin:-10px 0 14px;background:#2c2c2e}
+.paybox h3{margin:0 0 4px;font-size:19px;letter-spacing:-.02em}
+.paybox p{margin:0 0 16px;color:var(--mute);font-size:14.5px}
+.inc{display:grid;gap:6px;text-align:left;font-size:14.5px;margin:0 auto 16px;max-width:320px}
+.inc span::before{content:"✓  ";color:var(--ok);font-weight:700}
+.apple{background:#f5f5f7;color:#0c0c0d}
+.fine{font-size:12.5px;color:var(--mute);text-align:center;margin:12px 0 0}
+.next h3{font-size:17px;margin:20px 0 8px}
+.next ol{margin:0;padding-left:20px;color:var(--mute);font-size:15px}
+.next li{margin-bottom:6px}
+.share{margin-top:18px}
+.demo{font-size:12.5px;text-align:center;color:var(--mute);margin-top:6px}
+</style>
+<section id="result" class="hide">
+  <div class="glass res">
+    <div class="dial" id="dial"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--edge)" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" style="transition:stroke-dashoffset 1.2s ease"/></svg><div class="v"><b id="score">0</b><span>fake score</span></div></div>
+    <h2 id="verdict"></h2>
+    <p class="sum" id="sum"></p>
+    <div class="paywall" id="locked">
+      <a class="btn apple payb" href="#" target="_top" rel="noopener">Unlock results</a>
+      <p class="fine" style="margin-bottom:18px">One-time $1.99 · Apple Pay, Google Pay or card · secure checkout</p>
+      <ul class="flags blur" id="flagsBlur"></ul>
+      <div class="glass paybox">
+        <h3 id="payTitle">See what it really means</h3>
+        <p id="payTxt"></p>
+        <div class="inc"><span>Your verdict about <i class="fn">them</i></span><span>Every red flag, explained</span><span>What to do next — step by step</span></div>
+        <a class="btn apple payb" href="#" target="_top" rel="noopener">Unlock results</a>
+      </div>
+    </div>
+    <div id="full" class="hide">
+      <ul class="flags" id="flags"></ul>
+      <div class="next"><h3>What to do next</h3><ol id="steps"></ol></div>
+      <button class="btn share" id="share">Copy link — send it to a friend</button>
+    </div>
+    <p class="demo" id="demo"></p>
+  </div>
+  <button class="btn outline" id="again">Test another friend 😈</button>
+  <p class="fine">For entertainment and self-reflection only. Not professional advice.</p>
+</section>
+</div>
+
+<script>
+{
+// Paste your Stripe Payment Link here (set its success URL to this page + #unlocked)
+const STRIPE_LINK = 'https://buy.stripe.com/fZueVd4Ar3yn1usfEYcfK1T';
+
+const Q=[
+["They mostly reach out when they need something.","Takers stay close to what you give, not who you are."],
+["Their jokes about you have a sharp edge — and they laugh harder when others are around.","Roasting is normal. Roasting to look better in front of people isn't."],
+["When something good happens to you, you get a dry \"congrats\" — or nothing.","Real friends are happy for you without a second thought."],
+["Things you told them in private somehow get around.","Trust is the base. Repeated leaks are a choice."],
+["They act like a different person around certain people.","If you only get the real them in private, ask which one is real."],
+["You find out about plans you weren't invited to — more than once.","Once is life. A pattern is a message."],
+["They compete with you instead of hyping you up.","Friends push you up. Rivals keep score."],
+["When you're going through something hard, they're suddenly hard to reach.","Who shows up on bad days tells you more than the good days."],
+["They talk badly about other friends to you.","Someone who gossips to you will gossip about you."],
+["You feel drained or on edge after hanging out with them.","Your body often notices before your mind admits it."],
+["They make plans with you, then cancel last minute.","Last-minute cancels usually mean something better came up."],
+["Your wins get downplayed: \"you got lucky\", \"that's not a big deal\".","Shrinking your wins keeps you small next to them."]];
+const OPTS=["Never","Rarely","Sometimes","Often"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ans=[],i=0,name='';
+const store={get(){try{return JSON.parse(localStorage.getItem('tt_fake')||'null')}catch(e){return null}},set(v){try{localStorage.setItem('tt_fake',JSON.stringify(v))}catch(e){}}};
+
+function show(id){for(const s of['start','quiz','ana','result'])$(s).classList.toggle('hide',s!==id);scrollTo({top:0,behavior:'smooth'})}
+function who(){return name?esc(name):'them'}
+function renderQ(){
+  $('prog').style.width=(i/Q.length*100)+'%';
+  $('qn').textContent=`Question ${i+1} of ${Q.length}`;
+  $('qt').innerHTML=esc(Q[i][0]).replace(/^They /,name?esc(name)+' ':'They ').replace(/ them /,' '+who()+' ');
+  $('opts').innerHTML=OPTS.map((o,k)=>`<button class="opt${ans[i]===k?' sel':''}" data-k="${k}">${o}</button>`).join('');
+  $('back').style.visibility=i?'visible':'hidden';
+}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;ans[i]=+b.dataset.k;b.classList.add('sel');setTimeout(()=>{i++;i<Q.length?renderQ():analyse()},220)});
+$('back').addEventListener('click',()=>{if(i>0){i--;renderQ()}});
+$('go').addEventListener('click',()=>{name=$('fname').value.trim().slice(0,24);if(name.length<2){$('nerr').classList.remove('hide');$('fname').classList.add('err');$('fname').focus();return}ans=[];i=0;show('quiz');renderQ()});
+$('fname').addEventListener('input',()=>{$('nerr').classList.add('hide');$('fname').classList.remove('err')});
+
+function calc(a){const raw=a.reduce((s,v)=>s+v,0);return Math.round(raw/(Q.length*3)*100)}
+function verdict(s){
+  if(s<=20)return["A real one","Almost no warning signs. This friendship looks solid."];
+  if(s<=40)return["Mostly real","A few small things — but the base looks healthy."];
+  if(s<=60)return["Mixed signals","Some answers don't add up. Worth looking closer."];
+  if(s<=80)return["Warning signs","Several patterns here are classic fake-friend behaviour."];
+  return["Fake 😈","Most signs point the same way. Protect your energy."];
+}
+function analyse(){
+  $('prog').style.width='100%';show('ana');
+  const t=['Comparing your answers','Spotting patterns','Building your result'];let k=0;
+  const iv=setInterval(()=>{k++;if(k<t.length)$('anaTxt').textContent=t[k]},800);
+  setTimeout(()=>{clearInterval(iv);const r={name,ans:ans.slice(),score:calc(ans)};store.set(r);result(r,location.hash==='#unlocked')},2500);
+}
+function result(r,paid){
+  name=r.name||'';show('result');
+  const s=r.score,[v,sum]=verdict(s);
+  const flags=r.ans.map((a,k)=>a>=2?k:-1).filter(k=>k>=0);
+  $('dial').classList.toggle('charging',!paid);
+  $('arc').style.stroke=paid&&s>60?'#ff3b30':'#f5f5f7';
+  if(!paid){$('score').textContent='?';$('arc').style.strokeDashoffset='';}
+  else{$('score').textContent='0%';requestAnimationFrame(()=>{$('arc').style.strokeDashoffset=327-327*s/100});
+    let n=0;const st=setInterval(()=>{n=Math.min(s,n+2);$('score').textContent=n+'%';if(n>=s)clearInterval(st)},20);}
+  for(const el of document.querySelectorAll('.fn'))el.innerHTML=who();
+  $('verdict').innerHTML=paid?esc(v):(flags.length?`<span class="fake">${flags.length} red flag${flags.length>1?'s':''}</span> found 😈`:'No major red flags');
+  $('sum').textContent=paid?sum:(name?`Your answers about ${name} show a pattern.`:'Your answers show a pattern.');
+  const li=flags.map(k=>`<li><b>${esc(Q[k][0])}</b><p>${esc(Q[k][1])}</p></li>`).join('')||'<li><b>No strong red flags</b><p>Nothing you answered points to fake behaviour.</p></li>';
+  $('flagsBlur').innerHTML=li;$('flags').innerHTML=li;
+  $('payTxt').textContent=`Unlock your full verdict on ${name||'this friend'}, every red flag explained, and what to do next.`;
+  $('steps').innerHTML=(s>60?["Notice before you confront: watch the next 2–3 times the same thing happens.","Share less private info with them for now.","Have one calm, direct talk: \"I've noticed X, it bothered me.\" Their reaction tells you everything.","Invest more energy in the friends who show up for you."]:s>40?["Pick the one red flag that bothers you most and keep an eye on it.","Bring it up casually — real friends can take honest feedback.","Don't decide based on one bad week."]:["Tell them you appreciate them — real ones are rare.","Keep showing up for them the way they do for you."]).map(x=>`<li>${esc(x)}</li>`).join('');
+  $('locked').classList.toggle('hide',paid);$('full').classList.toggle('hide',!paid);
+  const nm=name?(name.length>8?esc(name.slice(0,5))+'…':esc(name)+"'s"):'';
+  for(const b of document.querySelectorAll('.payb')){b.innerHTML=nm?`Unlock ${nm} results`:'Unlock results';b.href=STRIPE_LINK||'#'}
+  $('demo').textContent=!paid&&!STRIPE_LINK?'Demo mode: payment not connected yet — tapping unlock shows the full result.':'';
+}
+for(const b of document.querySelectorAll('.payb'))b.addEventListener('click',e=>{if(!STRIPE_LINK){e.preventDefault();const r=store.get();if(r)result(r,true)}});
+$('again').addEventListener('click',()=>{history.replaceState(null,'',location.pathname);$('fname').value='';show('start')});
+$('share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);$('share').textContent='Link copied ✓'}catch(e){$('share').textContent='Copy the page link from your browser'}});
+// returning from Stripe with #unlocked
+const saved=store.get();if(saved&&location.hash==='#unlocked')result(saved,true);
+}
+</script>
+</body>
+</html>

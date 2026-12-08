@@ -194,7 +194,7 @@ const OPTS=["Never","Rarely","Sometimes","Often"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let ans=[],i=0,name='';
-const store={get(){try{return JSON.parse(localStorage.getItem('tt_fake')||'null')}catch(e){return null}},set(v){try{localStorage.setItem('tt_fake',JSON.stringify(v))}catch(e){}}};
+const store={get(){try{return JSON.parse(localStorage.getItem('tt_fake')||'null')}catch(e){return null}},set(v){try{localStorage.setItem('tt_fake',JSON.stringify(v));localStorage.setItem('tt_last','fake')}catch(e){}}};
 
 function show(id){for(const s of['start','quiz','ana','result'])$(s).classList.toggle('hide',s!==id);scrollTo({top:0,behavior:'smooth'})}
 function who(){return name?esc(name):'them'}
@@ -250,6 +250,7 @@ for(const b of document.querySelectorAll('.payb'))b.addEventListener('click',e=>
 $('again').addEventListener('click',()=>{history.replaceState(null,'',location.pathname);$('fname').value='';show('start')});
 $('share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);$('share').textContent='Link copied ✓'}catch(e){$('share').textContent='Copy the page link from your browser'}});
 // returning from Stripe with #unlocked
+try{if(location.hash==='#unlocked'&&localStorage.getItem('tt_last')==='gf'){location.replace('gf/#unlocked')}}catch(e){}
 const saved=store.get();if(saved&&location.hash==='#unlocked')result(saved,true);
 }
 </script>
